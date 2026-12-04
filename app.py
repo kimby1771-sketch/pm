@@ -1,9 +1,9 @@
 import math
 import streamlit as st
 
-st.set_page_config(page_title="Shaft Design EES Solver", layout="wide")
+st.set_page_config(page_title="Shaft Design calculator", layout="wide")
 
-st.title("⚙️ Shaft Fatigue & Length Solver (EES Style)")
+st.title("⚙️ Shaft Fatigue & Length Solver")
 st.caption("پروژه طراحی اجزا ۱ — محاسبه طول مجاز شفت AB تحت بارگذاری خستگی")
 
 # تقسیم صفحه به دو ستون: سمت چپ ورودی‌ها، سمت راست معادلات و جدول خروجی
@@ -135,7 +135,7 @@ length_ab = moment_op / (k_geom * (f_res_c + f_res_d))
 
 # --- نمایش خروجی‌ها شبیه پنجره Solution در EES ---
 with col_output:
-  st.subheader("📊 2. EES Solution Table")
+  st.subheader("📊 2. calculation results")
 
   st.success(f"**Final Shaft Length ($L_{{AB}}$):** `{length_ab:.2f} mm`")
 
@@ -173,7 +173,7 @@ with col_output:
   }
   st.table(results_data)
 
-  with st.expander("📐 View Governing Equations (EES Equations Window)"):
+  with st.expander("📐 View Governing Equations"):
     st.latex(r"S_e = k_a \, k_b \, k_c \, k_d \, k_e \, S'_e")
     st.latex(r"\sigma'_a + \sigma'_m = \frac{S_y}{n_y}")
     st.latex(
